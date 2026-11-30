@@ -31,7 +31,7 @@ test:
     - port-for --version
 
 about:
-  home: https://github.com/kmike/port-for/
+  home: https://github.com/fizyk/port-for/
   license: MIT
   license_file: LICENSE.txt
   summary: port-for is a command-line utility and a python library that helps with local TCP ports managment
@@ -39,7 +39,7 @@ about:
     port-for is a command-line utility and a python library that helps with local TCP ports managment.
     port-for <foo> script finds an unused port and associates it with <foo>. Subsequent calls will
     return the same port number.
-  dev_url: https://github.com/kmike/port-for
+  dev_url: https://github.com/fizyk/port-for
 
 extra:
   recipe-maintainers:
