@@ -1,25 +1,24 @@
 {% set name = "port-for" %}
-{% set version = "1.0.0" %}
+{% set version = "1.1.0" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/port_for-{{ version }}.tar.gz
-  sha256: 404d161b1b2c82e2f6b31d8646396b4847d02bf5ee10068c92b7263657a14582
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/port_for-{{ version }}.tar.gz
+  sha256: b9e949f0ec7101094c4b0f096fad80d0aa90818854fa69a9d750fa4fd1e7b4ba
 
 build:
   noarch: python
   number: 0
-  script: {{ PYTHON }} -m pip install . --no-deps -vv
+  script: {{ PYTHON }} -m pip install . --no-deps --no-build-isolation -vv
 
 requirements:
   host:
     - pip
     - python {{ python_min }}
-    - setuptools >=61.0.0
-    - wheel
+    - uv-build >=0.12,<0.14
   run:
     - python >={{ python_min }}
 
@@ -32,7 +31,7 @@ test:
     - port-for --version
 
 about:
-  home: https://github.com/kmike/port-for/
+  home: https://github.com/fizyk/port-for/
   license: MIT
   license_file: LICENSE.txt
   summary: port-for is a command-line utility and a python library that helps with local TCP ports managment
@@ -40,7 +39,7 @@ about:
     port-for is a command-line utility and a python library that helps with local TCP ports managment.
     port-for <foo> script finds an unused port and associates it with <foo>. Subsequent calls will
     return the same port number.
-  dev_url: https://github.com/kmike/port-for
+  dev_url: https://github.com/fizyk/port-for
 
 extra:
   recipe-maintainers:
